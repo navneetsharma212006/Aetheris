@@ -1,38 +1,30 @@
 # Aetheris
 
-Aetheris is a monochrome, web-connected AI agent featuring a responsive React chat interface and a LangGraph-powered Node.js backend with live web search and URL fetching.
+A web-connected AI chat agent built with a Node.js/LangGraph backend and a monochrome React frontend.
 
-## Tech Stack
+**Live App:** https://aetheris-orcin-phi.vercel.app  
+**API Base URL:** https://aetheris-backend-mm8t.onrender.com
+
+## Stack
 
 - **Frontend:** React (JSX), Tailwind CSS, Framer Motion, Lucide React, React Markdown (`remark-gfm`), Vite
 - **Backend:** Node.js, Express, LangGraph, LangChain, Google Gemini (`@langchain/google`), Ateve, Playwright, Zod
 
-## Features
+## What it does
 
-- **Web-Connected Agent:** Uses LangGraph tool-calling with `web_search` (Ateve) and `fetch_url` (Ateve + Playwright fallback for JS-rendered pages).
-- **Monochrome Editorial UI:** High-contrast Obsidian (dark) and Paper (light) themes with smooth Framer Motion transitions.
-- **Responsive Layout:** Collapsible desktop sidebar, mobile slide-over drawer, thread search, and local persistence.
-- **Rich Markdown Rendering:** GFM tables, lists, links, and syntax-clean code blocks with one-click copy.
-- **Live Health & Request Control:** Real-time `/health` status indicator, `AbortController` stop button, and retry support on errors.
+- Answers queries through a LangGraph tool-calling loop (`web_search` via Ateve and `fetch_url` via Ateve with a Playwright fallback for JS-rendered pages).
+- Keeps conversation threads in `localStorage` with search, delete, retry on failed requests, and request cancellation (`AbortController`).
+- Switches between dark (`Obsidian`) and light (`Paper`) monochrome themes.
+- Tracks backend availability via `GET /health`.
 
-## Project Structure
+## API Endpoints
 
-```text
-Aetheris/
-├── backend/          # Express + LangGraph AI agent server
-│   ├── config/       # LLM and Ateve client setup
-│   ├── tools/        # web_search and fetch_url tools
-│   ├── graph.js      # LangGraph state graph
-│   └── index.js      # Express server (/health, /chat)
-└── frontend/         # React + Vite + Tailwind CSS client
-    └── src/
-        ├── components/
-        └── lib/
-```
+- `GET /health` — returns `{ "message": "healthy" }`
+- `POST /chat` — accepts `{ "query": "..." }` and returns the assistant response
 
-## Local Setup
+## Running Locally
 
-### 1. Backend
+### Backend
 
 ```bash
 cd backend
@@ -40,13 +32,13 @@ npm install
 cp .env.example .env
 ```
 
-Fill in `GOOGLE_API_KEY` and `ATEVE_API_KEY` in `backend/.env`, then start the server:
+Add `GOOGLE_API_KEY` and `ATEVE_API_KEY` in `backend/.env`, then run:
 
 ```bash
 npm run dev
 ```
 
-### 2. Frontend
+### Frontend
 
 ```bash
 cd frontend
@@ -54,9 +46,9 @@ npm install
 npm run dev
 ```
 
-The Vite dev server proxies `/chat` and `/health` to `http://localhost:8000`.
+In development, Vite proxies `/chat` and `/health` to `http://localhost:8000` (matching `PORT=8000` in `backend/.env.example`).
 
 ## Deployment
 
-- **Backend:** Run `npm start` (`node index.js`). Set `PORT`, `GOOGLE_API_KEY`, `ATEVE_API_KEY`, and optionally `CORS_ORIGIN`.
-- **Frontend:** Run `npm run build` and deploy `frontend/dist`. If hosted on a separate domain from the backend, set `VITE_API_BASE_URL` to your backend URL.
+- **Backend (Render):** Root directory `backend`, build `npm install`, start `npm start`, env vars `GOOGLE_API_KEY`, `ATEVE_API_KEY`, and optional `CORS_ORIGIN`.
+- **Frontend (Vercel):** Root directory `frontend`, build `npm run build`, output `dist`, env var `VITE_API_BASE_URL=https://aetheris-backend-mm8t.onrender.com`.

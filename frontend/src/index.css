@@ -69,7 +69,6 @@ kbd,
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Minimal monochrome scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -88,7 +87,6 @@ kbd,
   background: var(--text-muted);
 }
 
-/* Editorial Markdown Typography */
 .aetheris-prose {
   font-size: 0.9375rem;
   line-height: 1.7;

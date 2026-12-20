@@ -52,7 +52,6 @@ function SidebarContent({
         borderColor: 'var(--border-subtle)',
       }}
     >
-      {/* Top Brand & Close on mobile */}
       <div
         className="flex h-14 shrink-0 items-center justify-between border-b px-4"
         style={{ borderColor: 'var(--border-subtle)' }}
@@ -72,7 +71,6 @@ function SidebarContent({
         </button>
       </div>
 
-      {/* New Thread CTA */}
       <div className="p-3">
         <button
           type="button"
@@ -117,7 +115,6 @@ function SidebarContent({
         )}
       </div>
 
-      {/* Thread List */}
       <div className="flex-1 overflow-y-auto px-2 pb-3">
         <div
           className="px-2 pb-1.5 pt-1 text-[11px] font-medium uppercase tracking-wider"
@@ -194,7 +191,6 @@ function SidebarContent({
         )}
       </div>
 
-      {/* Footer */}
       <div
         className="border-t px-4 py-3 text-[11px]"
         style={{
@@ -227,7 +223,6 @@ export default function Sidebar({
 }) {
   return (
     <>
-      {/* Desktop Collapsible Sidebar */}
       <motion.aside
         initial={false}
         animate={{ width: isOpen ? 268 : 0, opacity: isOpen ? 1 : 0 }}
@@ -247,7 +242,6 @@ export default function Sidebar({
         />
       </motion.aside>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-50 flex lg:hidden">

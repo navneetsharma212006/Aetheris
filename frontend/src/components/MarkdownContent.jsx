@@ -15,7 +15,6 @@ function CodeBlock({ className, children }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard API unavailable
     }
   };
 

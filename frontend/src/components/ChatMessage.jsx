@@ -84,7 +84,6 @@ export default function ChatMessage({ message, onRetry }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard unavailable
     }
   };
 

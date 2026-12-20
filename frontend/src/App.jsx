@@ -67,7 +67,6 @@ function loadThreads() {
       return parsed;
     }
   } catch {
-    // Ignore malformed localStorage
   }
   return [createEmptyThread()];
 }
@@ -77,7 +76,6 @@ function loadTheme() {
     const saved = localStorage.getItem(STORAGE_KEY_THEME);
     if (saved === 'obsidian' || saved === 'paper') return saved;
   } catch {
-    // Ignore storage error
   }
   return 'obsidian';
 }
@@ -92,7 +90,7 @@ export default function App() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [healthStatus, setHealthStatus] = useState({
-    state: 'checking', // 'checking' | 'online' | 'offline'
+    state: 'checking',
     label: 'Checking',
   });
 
@@ -104,26 +102,21 @@ export default function App() {
     [threads, activeThreadId]
   );
 
-  // Sync theme attribute on document
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
       localStorage.setItem(STORAGE_KEY_THEME, theme);
     } catch {
-      // Ignore storage error
     }
   }, [theme]);
 
-  // Persist threads
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY_THREADS, JSON.stringify(threads));
     } catch {
-      // Ignore storage quota error
     }
   }, [threads]);
 
-  // Poll backend /health
   useEffect(() => {
     let active = true;
     const verify = async () => {
@@ -136,7 +129,6 @@ export default function App() {
           label: res.ok ? 'Online' : 'Offline',
         });
       } catch {
-        // Aborted
       }
     };
 
@@ -148,7 +140,6 @@ export default function App() {
     };
   }, []);
 
-  // Scroll to bottom when messages change or thread switches
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [activeThread?.id, activeThread?.messages?.length, isLoading]);
@@ -168,7 +159,6 @@ export default function App() {
     setActiveThreadId(fresh.id);
   }, [isLoading, threads]);
 
-  // Global Ctrl+K / Cmd+K shortcut for new thread
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -349,7 +339,6 @@ export default function App() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Bar */}
         <header
           className="flex h-14 shrink-0 items-center justify-between border-b px-3 sm:px-5"
           style={{ borderColor: 'var(--border-subtle)' }}
@@ -377,7 +366,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {/* Live Health Pill */}
             <div
               className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-mono"
               style={{
@@ -400,7 +388,6 @@ export default function App() {
               <span>{healthStatus.label}</span>
             </div>
 
-            {/* New thread quick button on mobile */}
             <button
               type="button"
               onClick={handleNewThread}
@@ -412,7 +399,6 @@ export default function App() {
               <Plus className="h-4 w-4" />
             </button>
 
-            {/* Monochrome Contrast Toggle */}
             <button
               type="button"
               onClick={() =>
@@ -435,7 +421,6 @@ export default function App() {
           </div>
         </header>
 
-        {/* Main Chat Area */}
         <main className="flex-1 overflow-y-auto">
           {isEmpty ? (
             <div className="flex min-h-full flex-col items-center justify-center px-4 py-10 sm:px-6">
@@ -523,7 +508,6 @@ export default function App() {
           )}
         </main>
 
-        {/* Bottom Composer */}
         <Composer
           value={input}
           onChange={setInput}
