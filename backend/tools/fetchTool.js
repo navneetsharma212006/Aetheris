@@ -1,7 +1,6 @@
 import { lookup } from "node:dns/promises";
 import { tool } from "@langchain/core/tools";
 import ipaddr from "ipaddr.js";
-import { chromium } from "playwright";
 import ateve from "../config/ateve.js";
 import z from "zod";
 
@@ -46,6 +45,13 @@ const validatePublicUrl = async (value) => {
 };
 
 const fetchRenderedPage = async ({ url, hostname, ipv4 }) => {
+    let chromium;
+    try {
+        ({ chromium } = await import("playwright"));
+    } catch {
+        throw new Error("JavaScript-rendered page fetching is unavailable in this deployment environment.");
+    }
+
     const browser = await chromium.launch({
         args: [`--host-resolver-rules=MAP ${hostname} ${ipv4},EXCLUDE localhost`],
     });
